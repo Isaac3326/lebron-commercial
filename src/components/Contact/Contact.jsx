@@ -10,9 +10,7 @@ function Contact() {
         </div>
 
         <div className="contact__content">
-          <p className="contact__eyebrow">
-            COMENCEMOS
-          </p>
+          <p className="contact__eyebrow">COMENCEMOS</p>
 
           <h2 className="contact__title">
             El próximo
@@ -30,6 +28,7 @@ function Contact() {
             method="POST"
             data-netlify="true"
             data-netlify-honeypot="bot-field"
+            action="/"
           >
             <input type="hidden" name="form-name" value="contact" />
 
