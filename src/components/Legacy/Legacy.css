@@ -1,0 +1,130 @@
+.legacy {
+  position: relative;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 8%;
+  overflow: hidden;
+  background: #111111;
+  color: #ffffff;
+}
+
+.legacy__background {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 75% 50%,
+      rgba(212, 175, 55, 0.12),
+      transparent 35%
+    ),
+    linear-gradient(120deg, #111111, #050505);
+}
+
+.legacy__container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 80px;
+}
+
+.legacy__label {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.legacy__label span {
+  color: #ffffff;
+  font-size: 0.85rem;
+}
+
+.legacy__content {
+  max-width: 850px;
+}
+
+.legacy__eyebrow {
+  margin-bottom: 25px;
+  color: #d4af37;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+}
+
+.legacy__title {
+  margin-bottom: 35px;
+  font-size: clamp(4rem, 9vw, 8rem);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+}
+
+.legacy__title span {
+  display: block;
+  color: #777777;
+}
+
+.legacy__description {
+  max-width: 600px;
+  margin-bottom: 60px;
+  color: #aaaaaa;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.legacy__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  max-width: 700px;
+}
+
+.legacy__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.legacy__stat strong {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.legacy__stat span {
+  color: #666666;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 768px) {
+  .legacy {
+    min-height: auto;
+    padding: 90px 6%;
+  }
+
+  .legacy__container {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .legacy__stats {
+    gap: 20px;
+  }
+
+  .legacy__stat strong {
+    font-size: 2.5rem;
+  }
+
+  .legacy__stat span {
+    font-size: 0.55rem;
+  }
+}
