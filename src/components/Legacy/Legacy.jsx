@@ -1,4 +1,62 @@
+import { useEffect, useState } from "react";
 import "./Legacy.css";
+
+function Counter({ target, duration = 1500 }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    const element = document.getElementById(`counter-${target}`);
+
+    if (!element) return;
+
+    let animationFrame;
+    let startTime = null;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          startTime = null;
+
+          const animate = (currentTime) => {
+            if (!startTime) startTime = currentTime;
+
+            const progress = Math.min(
+              (currentTime - startTime) / duration,
+              1
+            );
+
+            const currentCount = Math.floor(progress * target);
+
+            setCount(currentCount);
+
+            if (progress < 1) {
+              animationFrame = requestAnimationFrame(animate);
+            } else {
+              setCount(target);
+            }
+          };
+
+          animationFrame = requestAnimationFrame(animate);
+        } else {
+          cancelAnimationFrame(animationFrame);
+          setCount(0);
+        }
+      },
+      {
+        threshold: 0.4,
+      }
+    );
+
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(animationFrame);
+    };
+  }, [target, duration]);
+
+  return <strong id={`counter-${target}`}>{count}</strong>;
+}
 
 function Legacy() {
   return (
@@ -28,12 +86,12 @@ function Legacy() {
 
           <div className="legacy__stats">
             <div className="legacy__stat reveal reveal-delay-3">
-              <strong>20+</strong>
-              <span>AÑOS DE EXCELENCIA</span>
+              <Counter target={23} />
+              <span>TEMPORADAS</span>
             </div>
 
             <div className="legacy__stat reveal reveal-delay-4">
-              <strong>4</strong>
+              <Counter target={4} />
               <span>CAMPEONATOS NBA</span>
             </div>
 

@@ -3,9 +3,9 @@ import "./Navbar.css";
 function Navbar() {
   return (
     <header className="navbar">
-      <a href="#" className="navbar__logo">
+      <span className="navbar__logo">
         LEBRON
-      </a>
+      </span>
 
       <nav className="navbar__links">
         <a href="#experience">Experiencia</a>
