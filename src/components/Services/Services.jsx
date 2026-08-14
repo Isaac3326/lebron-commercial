@@ -37,15 +37,17 @@ function Services() {
   return (
     <section className="services" id="services">
       <div className="services__header">
-        <div className="services__label">
+        <div className="services__label reveal">
           <span>02</span>
           LO QUE OFRECEMOS
         </div>
 
         <div>
-          <p className="services__eyebrow">EL ESTÁNDAR</p>
+          <p className="services__eyebrow reveal reveal-delay-1">
+            EL ESTÁNDAR
+          </p>
 
-          <h2 className="services__title">
+          <h2 className="services__title reveal reveal-delay-2">
             Creado para quienes
             <span>esperan más.</span>
           </h2>
@@ -53,8 +55,14 @@ function Services() {
       </div>
 
       <div className="services__list">
-        {services.map((service) => (
-          <article className="service" key={service.number}>
+        {services.map((service, index) => (
+          <article
+            className={`service reveal reveal-delay-${Math.min(
+              index + 1,
+              5
+            )}`}
+            key={service.number}
+          >
             <span className="service__number">{service.number}</span>
 
             <div className="service__main">

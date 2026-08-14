@@ -136,3 +136,39 @@
     font-size: 0.85rem;
   }
 }
+
+/* ================================
+   HOVER SERVICES
+================================ */
+
+.service {
+  transition:
+    background-color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.service__number,
+.service__main h3,
+.service__arrow {
+  transition:
+    color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.service:hover {
+  background-color: rgba(212, 175, 55, 0.06);
+  transform: translateX(8px);
+}
+
+.service:hover .service__number {
+  color: #d4af37;
+}
+
+.service:hover .service__main h3 {
+  color: #d4af37;
+}
+
+.service:hover .service__arrow {
+  color: #d4af37;
+  transform: translateX(6px);
+}

@@ -1,8 +1,8 @@
 import "./Opportunities.css";
 
 import bola from "../../assets/products/bola.webp";
-import zapatillas from "../../assets/products/zapatillas.png";
-import cami from "../../assets/products/cami.jpg";
+import zapatillas from "../../assets/products/tenis2.webp";
+import cami from "../../assets/products/camisa3.webp";
 
 const opportunities = [
   {
@@ -33,22 +33,22 @@ function Opportunities() {
     <section className="opportunities" id="opportunities">
       <div className="opportunities__container">
         <div className="opportunities__header">
-          <div className="opportunities__label">
+          <div className="opportunities__label reveal">
             <span>05</span>
             OPORTUNIDADES
           </div>
 
           <div className="opportunities__intro">
-            <p className="opportunities__eyebrow">
+            <p className="opportunities__eyebrow reveal reveal-delay-1">
               LLEVA EL LEGADO CONTIGO
             </p>
 
-            <h2 className="opportunities__title">
+            <h2 className="opportunities__title reveal reveal-delay-2">
               Una historia
               <span>que puedes tener.</span>
             </h2>
 
-            <p className="opportunities__description">
+            <p className="opportunities__description reveal reveal-delay-3">
               Descubre piezas exclusivas inspiradas en la trayectoria de LeBron,
               desde balones y camisetas firmadas hasta zapatillas icónicas.
               Encuentra una pieza que represente una parte de su legado.
@@ -57,8 +57,14 @@ function Opportunities() {
         </div>
 
         <div className="opportunities__list">
-          {opportunities.map((opportunity) => (
-            <article className="opportunity" key={opportunity.number}>
+          {opportunities.map((opportunity, index) => (
+            <article
+              className={`opportunity reveal reveal-delay-${Math.min(
+                index + 2,
+                5
+              )}`}
+              key={opportunity.number}
+            >
               <div className="opportunity__image">
                 <img
                   src={opportunity.image}

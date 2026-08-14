@@ -1,0 +1,139 @@
+/* ================================
+   SCROLL REVEAL
+================================ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ================================
+   REVEAL SUAVE
+================================ */
+
+.reveal--soft {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal--soft.reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ================================
+   IMÁGENES
+================================ */
+
+.reveal-image {
+  opacity: 0;
+  transform: translateY(60px) scale(0.94);
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-image.reveal--visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+
+/* ================================
+   DELAYS
+================================ */
+
+.reveal-delay-1 {
+  transition-delay: 0.12s;
+}
+
+.reveal-delay-2 {
+  transition-delay: 0.24s;
+}
+
+.reveal-delay-3 {
+  transition-delay: 0.36s;
+}
+
+.reveal-delay-4 {
+  transition-delay: 0.48s;
+}
+
+.reveal-delay-5 {
+  transition-delay: 0.60s;
+}
+
+
+/* ================================
+   OPPORTUNITIES
+================================ */
+
+.opportunity__image {
+  overflow: hidden;
+}
+
+.opportunity__image img {
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.opportunity:hover .opportunity__image img {
+  transform: scale(1.06);
+}
+
+
+/* ================================
+   BOTONES
+================================ */
+
+.hero__button,
+.contact__button,
+.opportunity__link {
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.hero__button:hover,
+.contact__button:hover,
+.opportunity__link:hover {
+  transform: translateY(-3px);
+}
+
+
+/* ================================
+   REDUCED MOTION
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal--soft,
+  .reveal-image {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .opportunity__image img {
+    transition: none;
+  }
+
+  .hero__button,
+  .contact__button,
+  .opportunity__link {
+    transition: none;
+  }
+}

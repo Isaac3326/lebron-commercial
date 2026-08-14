@@ -4,26 +4,28 @@ function Contact() {
   return (
     <section className="contact" id="contact">
       <div className="contact__container">
-        <div className="contact__label">
+        <div className="contact__label reveal">
           <span>04</span>
           CONTACTO
         </div>
 
         <div className="contact__content">
-          <p className="contact__eyebrow">COMENCEMOS</p>
+          <p className="contact__eyebrow reveal reveal-delay-1">
+            COMENCEMOS
+          </p>
 
-          <h2 className="contact__title">
+          <h2 className="contact__title reveal reveal-delay-2">
             El próximo
             <span>capítulo comienza aquí.</span>
           </h2>
 
-          <p className="contact__description">
+          <p className="contact__description reveal reveal-delay-3">
             ¿Quieres conocer más sobre nuestras experiencias y oportunidades?
             Déjanos tus datos y nuestro equipo se pondrá en contacto contigo.
           </p>
 
           <form
-            className="contact__form"
+            className="contact__form reveal reveal-delay-4"
             name="contact"
             method="POST"
             data-netlify="true"
