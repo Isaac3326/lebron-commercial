@@ -1,15 +1,17 @@
 .about {
+  width: 100%;
   padding: 140px 8%;
   background: #f4f4f0;
   color: #111111;
 }
 
 .about__container {
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 80px;
+  grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 80px);
 }
 
 .about__label {
@@ -27,6 +29,7 @@
 }
 
 .about__content {
+  width: 100%;
   max-width: 800px;
 }
 
@@ -42,6 +45,7 @@
   font-size: clamp(3rem, 7vw, 6.5rem);
   line-height: 0.95;
   letter-spacing: -0.05em;
+  overflow-wrap: break-word;
 }
 
 .about__title span {
@@ -50,6 +54,7 @@
 }
 
 .about__text {
+  width: 100%;
   max-width: 650px;
   margin-bottom: 18px;
   color: #555555;
@@ -59,6 +64,7 @@
 
 .about__link {
   display: inline-block;
+  max-width: 100%;
   margin-top: 25px;
   color: #111111;
   text-decoration: none;
@@ -68,6 +74,30 @@
   padding-bottom: 6px;
 }
 
+
+/* ========================================
+   TABLETS
+======================================== */
+
+@media (max-width: 900px) {
+  .about {
+    padding: 110px 6%;
+  }
+
+  .about__container {
+    gap: 45px;
+  }
+
+  .about__title {
+    font-size: clamp(3rem, 8vw, 5.5rem);
+  }
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
 @media (max-width: 768px) {
   .about {
     padding: 90px 6%;
@@ -75,10 +105,97 @@
 
   .about__container {
     grid-template-columns: 1fr;
-    gap: 45px;
+    gap: 40px;
+  }
+
+  .about__label {
+    gap: 8px;
+  }
+
+  .about__content {
+    max-width: 100%;
+  }
+
+  .about__eyebrow {
+    margin-bottom: 18px;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
   }
 
   .about__title {
-    font-size: clamp(3rem, 14vw, 5rem);
+    margin-bottom: 28px;
+    font-size: clamp(2.8rem, 14vw, 5rem);
+    line-height: 0.95;
+  }
+
+  .about__text {
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  .about__link {
+    margin-top: 18px;
+  }
+}
+
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 400px) {
+  .about {
+    padding: 75px 5%;
+  }
+
+  .about__container {
+    gap: 32px;
+  }
+
+  .about__label {
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+  }
+
+  .about__label span {
+    font-size: 0.75rem;
+  }
+
+  .about__eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+  }
+
+  .about__title {
+    font-size: clamp(2.5rem, 13vw, 4rem);
+  }
+
+  .about__text {
+    font-size: 0.86rem;
+    line-height: 1.65;
+  }
+
+  .about__link {
+    font-size: 0.72rem;
+  }
+}
+
+
+/* ========================================
+   VERY SMALL MOBILE
+======================================== */
+
+@media (max-width: 340px) {
+  .about {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .about__title {
+    font-size: 2.35rem;
+  }
+
+  .about__text {
+    font-size: 0.82rem;
   }
 }

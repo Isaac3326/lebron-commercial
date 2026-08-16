@@ -1,15 +1,17 @@
 .services {
+  width: 100%;
   padding: 140px 8%;
   background: #050505;
   color: #ffffff;
 }
 
 .services__header {
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto 100px;
   display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 80px;
+  grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 80px);
 }
 
 .services__label {
@@ -40,6 +42,7 @@
   font-size: clamp(3rem, 7vw, 6.5rem);
   line-height: 0.95;
   letter-spacing: -0.05em;
+  overflow-wrap: break-word;
 }
 
 .services__title span {
@@ -48,18 +51,22 @@
 }
 
 .services__list {
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
 }
 
 .service {
   display: grid;
-  grid-template-columns: 80px 1fr 50px;
+  grid-template-columns: 80px minmax(0, 1fr) 50px;
   gap: 30px;
   align-items: center;
   padding: 38px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
-  transition: padding 0.3s ease;
+  transition:
+    background-color 0.35s ease,
+    transform 0.35s ease,
+    padding 0.35s ease;
 }
 
 .service:last-child {
@@ -67,6 +74,8 @@
 }
 
 .service:hover {
+  background-color: rgba(212, 175, 55, 0.06);
+  transform: translateX(8px);
   padding-left: 15px;
   padding-right: 15px;
 }
@@ -75,19 +84,23 @@
   color: #666666;
   font-size: 0.75rem;
   font-weight: 700;
+  transition: color 0.35s ease;
 }
 
 .service__main {
+  min-width: 0;
   display: grid;
-  grid-template-columns: minmax(250px, 0.7fr) 1fr;
-  gap: 60px;
+  grid-template-columns: minmax(200px, 0.7fr) minmax(0, 1fr);
+  gap: clamp(30px, 5vw, 60px);
   align-items: center;
 }
 
 .service__main h3 {
+  min-width: 0;
   font-size: clamp(1.5rem, 3vw, 2.5rem);
   font-weight: 500;
   letter-spacing: -0.03em;
+  transition: color 0.35s ease;
 }
 
 .service__main p {
@@ -100,12 +113,50 @@
 .service__arrow {
   justify-self: end;
   font-size: 1.5rem;
-  transition: transform 0.3s ease;
+  transition:
+    color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.service:hover .service__number,
+.service:hover .service__main h3,
+.service:hover .service__arrow {
+  color: #d4af37;
 }
 
 .service:hover .service__arrow {
   transform: translate(5px, -5px);
 }
+
+
+/* ========================================
+   TABLETS
+======================================== */
+
+@media (max-width: 900px) {
+  .services {
+    padding: 110px 6%;
+  }
+
+  .services__header {
+    gap: 45px;
+    margin-bottom: 75px;
+  }
+
+  .service {
+    grid-template-columns: 60px minmax(0, 1fr) 35px;
+    gap: 20px;
+  }
+
+  .service__main {
+    gap: 30px;
+  }
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
 
 @media (max-width: 768px) {
   .services {
@@ -114,12 +165,23 @@
 
   .services__header {
     grid-template-columns: 1fr;
-    gap: 45px;
+    gap: 40px;
     margin-bottom: 60px;
   }
 
+  .services__eyebrow {
+    margin-bottom: 18px;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+  }
+
+  .services__title {
+    font-size: clamp(2.8rem, 14vw, 5rem);
+    line-height: 0.95;
+  }
+
   .service {
-    grid-template-columns: 40px 1fr 25px;
+    grid-template-columns: 40px minmax(0, 1fr) 25px;
     gap: 15px;
     padding: 30px 0;
   }
@@ -130,45 +192,114 @@
 
   .service__main h3 {
     margin-bottom: 12px;
+    font-size: clamp(1.4rem, 7vw, 2rem);
   }
 
   .service__main p {
+    max-width: 100%;
     font-size: 0.85rem;
+    line-height: 1.65;
+  }
+
+  .service__arrow {
+    font-size: 1.2rem;
+  }
+
+  /* En móvil no desplazamos toda la fila */
+  .service:hover {
+    transform: none;
+    padding-left: 0;
+    padding-right: 0;
   }
 }
 
-/* ================================
-   HOVER SERVICES
-================================ */
 
-.service {
-  transition:
-    background-color 0.35s ease,
-    transform 0.35s ease;
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 400px) {
+  .services {
+    padding: 75px 5%;
+  }
+
+  .services__header {
+    gap: 32px;
+    margin-bottom: 45px;
+  }
+
+  .services__title {
+    font-size: clamp(2.5rem, 13vw, 4rem);
+  }
+
+  .service {
+    grid-template-columns: 28px minmax(0, 1fr) 20px;
+    gap: 10px;
+    padding: 25px 0;
+  }
+
+  .service__number {
+    font-size: 0.65rem;
+  }
+
+  .service__main h3 {
+    font-size: 1.35rem;
+  }
+
+  .service__main p {
+    font-size: 0.8rem;
+  }
+
+  .service__arrow {
+    font-size: 1rem;
+  }
 }
 
-.service__number,
-.service__main h3,
-.service__arrow {
-  transition:
-    color 0.35s ease,
-    transform 0.35s ease;
+
+/* ========================================
+   VERY SMALL MOBILE
+======================================== */
+
+@media (max-width: 340px) {
+  .services {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .service {
+    grid-template-columns: 24px minmax(0, 1fr) 18px;
+    gap: 8px;
+  }
+
+  .service__main h3 {
+    font-size: 1.2rem;
+  }
+
+  .service__main p {
+    font-size: 0.77rem;
+  }
 }
 
-.service:hover {
-  background-color: rgba(212, 175, 55, 0.06);
-  transform: translateX(8px);
-}
 
-.service:hover .service__number {
-  color: #d4af37;
-}
+/* ========================================
+   TOUCH DEVICES
+======================================== */
 
-.service:hover .service__main h3 {
-  color: #d4af37;
-}
+@media (hover: none) {
+  .service:hover {
+    background-color: transparent;
+    transform: none;
+    padding-left: 0;
+    padding-right: 0;
+  }
 
-.service:hover .service__arrow {
-  color: #d4af37;
-  transform: translateX(6px);
+  .service:hover .service__number,
+  .service:hover .service__main h3,
+  .service:hover .service__arrow {
+    color: inherit;
+  }
+
+  .service:hover .service__arrow {
+    transform: none;
+  }
 }

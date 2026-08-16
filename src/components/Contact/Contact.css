@@ -1,15 +1,17 @@
 .contact {
+  width: 100%;
   padding: 120px 8%;
   background: #f5f5f3;
   color: #111111;
 }
 
 .contact__container {
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 80px;
+  grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 80px);
 }
 
 .contact__label {
@@ -28,6 +30,7 @@
 }
 
 .contact__content {
+  width: 100%;
   max-width: 850px;
 }
 
@@ -44,6 +47,7 @@
   font-size: clamp(3.5rem, 7vw, 7rem);
   line-height: 0.9;
   letter-spacing: -0.06em;
+  overflow-wrap: break-word;
 }
 
 .contact__title span {
@@ -52,6 +56,7 @@
 }
 
 .contact__description {
+  width: 100%;
   max-width: 600px;
   margin-bottom: 60px;
   color: #666666;
@@ -60,16 +65,18 @@
 }
 
 .contact__form {
+  width: 100%;
   max-width: 700px;
 }
 
 .contact__row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 25px;
 }
 
 .contact__field {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -86,6 +93,7 @@
 .contact__field input,
 .contact__field textarea {
   width: 100%;
+  min-width: 0;
   padding: 16px 0;
   border: none;
   border-bottom: 1px solid #cccccc;
@@ -94,6 +102,11 @@
   color: #111111;
   font-family: inherit;
   font-size: 1rem;
+}
+
+.contact__field input::placeholder,
+.contact__field textarea::placeholder {
+  color: #999999;
 }
 
 .contact__field textarea {
@@ -118,11 +131,14 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  transition: 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
 }
 
 .contact__button:hover {
   background: #333333;
+  transform: translateY(-2px);
 }
 
 .contact__hidden {
@@ -137,6 +153,30 @@
   border: 0;
 }
 
+
+/* ========================================
+   TABLETS
+======================================== */
+
+@media (max-width: 900px) {
+  .contact {
+    padding: 110px 6%;
+  }
+
+  .contact__container {
+    gap: 45px;
+  }
+
+  .contact__description {
+    margin-bottom: 50px;
+  }
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
 @media (max-width: 768px) {
   .contact {
     padding: 90px 6%;
@@ -144,11 +184,122 @@
 
   .contact__container {
     grid-template-columns: 1fr;
-    gap: 45px;
+    gap: 40px;
+  }
+
+  .contact__content {
+    max-width: 100%;
+  }
+
+  .contact__eyebrow {
+    margin-bottom: 18px;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+  }
+
+  .contact__title {
+    margin-bottom: 25px;
+    font-size: clamp(2.8rem, 14vw, 5rem);
+    line-height: 0.92;
+  }
+
+  .contact__description {
+    margin-bottom: 45px;
+    font-size: 0.92rem;
+    line-height: 1.7;
   }
 
   .contact__row {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+
+  .contact__field {
+    margin-bottom: 22px;
+  }
+
+  .contact__field input,
+  .contact__field textarea {
+    font-size: 0.95rem;
+  }
+
+  .contact__button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 17px 25px;
+  }
+
+  .contact__button:hover {
+    transform: none;
+  }
+}
+
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 400px) {
+  .contact {
+    padding: 75px 5%;
+  }
+
+  .contact__container {
+    gap: 32px;
+  }
+
+  .contact__label {
+    font-size: 0.62rem;
+  }
+
+  .contact__label span {
+    font-size: 0.75rem;
+  }
+
+  .contact__title {
+    font-size: clamp(2.5rem, 13vw, 4rem);
+  }
+
+  .contact__description {
+    font-size: 0.86rem;
+  }
+
+  .contact__field label {
+    font-size: 0.62rem;
+  }
+
+  .contact__field input,
+  .contact__field textarea {
+    font-size: 0.88rem;
+  }
+
+  .contact__button {
+    font-size: 0.65rem;
+    padding: 15px 20px;
+  }
+}
+
+
+/* ========================================
+   VERY SMALL MOBILE
+======================================== */
+
+@media (max-width: 340px) {
+  .contact {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .contact__title {
+    font-size: 2.35rem;
+  }
+
+  .contact__description {
+    font-size: 0.82rem;
+  }
+
+  .contact__field input,
+  .contact__field textarea {
+    font-size: 0.84rem;
   }
 }

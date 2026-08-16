@@ -6,9 +6,13 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
   font-family: Arial, Helvetica, sans-serif;
   background: #050505;
   color: #ffffff;
@@ -18,4 +22,8 @@ button,
 input,
 textarea {
   font: inherit;
+}
+
+img {
+  max-width: 100%;
 }
